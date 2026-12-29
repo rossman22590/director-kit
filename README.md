@@ -1,50 +1,92 @@
-# Director Kit
+<h1 align="center">Director Kit</h1>
 
-Public notes and helpers for **Director**, the desktop app that turns a Windows PC with an NVIDIA graphics card into your own video studio and video API.
+<p align="center"><b>Your PC is a video studio. Your PC is a video API.</b><br>
+Films, music videos and pictures, made on your own graphics card. No per-video bill. No upload queue. Nobody else's cloud.</p>
 
-Website, pricing and FAQ: **https://director.myapps.ai**
+<p align="center">
+<a href="https://director.myapps.ai"><b>Get Director</b></a> ·
+<a href="start"><b>Starter app</b></a> ·
+<a href="https://director.myapps.ai/faq.html"><b>FAQ</b></a>
+</p>
 
-> This repository is new. For now it holds this page only. Guides and examples will be added here.
+![The starter app, showing one of Director's tools](docs/start.jpg)
 
-## What Director is
+## The idea
 
-Director is a Windows app you install on your own PC. It sets up everything it needs by itself, then makes videos, music videos and pictures on your graphics card. Nothing is rendered in somebody else's cloud unless you choose to.
+Most AI video runs on somebody else's computers. You pay per clip, you wait in their line, and your ideas pass through their servers.
 
-- **One-button setup.** Director installs its programs and downloads its models. You press one button and wait.
-- **Create and Quickstart.** Type one sentence and get a video. No prompt knowledge needed.
-- **Your own API.** Director runs an API on your PC, with your own API key, so your apps and agents can make videos too.
-- **Public address.** One switch gives your API an address you can reach from anywhere. Every request still needs your key.
-- **Helper PCs.** Add more PCs on your network so their graphics cards share the work.
-- **Remote access.** See and control your other PCs from inside the app.
-- **Updates.** The app tells you when a new version is ready. You choose when to install it.
+**Director** turns that around. It is a Windows app that installs a full video engine on your own PC and puts an API in front of it. You type a sentence and get a video. Your apps and agents call the same API and get videos too. The work happens on the graphics card under your desk.
+
+This repository is the open part: a starter app and notes for building on Director's API.
+
+## Clone this, get a video app
+
+The [`start`](start) folder is a small Next.js app. Add your API key and it runs.
+
+```
+git clone https://github.com/rossman22590/director-kit
+cd director-kit/start
+npm install
+copy .env.example .env.local
+npm run dev
+```
+
+- **Make.** One sentence in, one video or picture out.
+- **All tools.** A form for every tool in the API, more than 190 of them. The list is read live from your Director, so it is never out of date.
+- **Jobs.** Progress, results and downloads for everything you made.
+
+Your key stays on the server. Fork it and build your own product on top.
+
+## What the API can make
+
+| | |
+|---|---|
+| **Video** | From a sentence, from a picture, or from reference pictures of your characters |
+| **Film** | Multi-clip films with a storyboard you approve first |
+| **Music video** | From your own song, with lip-sync |
+| **Pictures** | New pictures, edits and swaps |
+| **Commercials and series** | Ready-made ad recipes and episodes that keep the same cast |
+| **Finishing** | Upscale, face fixes, lip fixes, captions, cuts and joins |
+| **Sound** | Voice-overs, music and sound for a finished video |
+
+Every one of these is one call, and every call works the same way:
+
+```
+POST /v1/videos/text   { "prompt": "A red fox runs through fresh snow at sunrise" }
+  -> { "id": "a1b2c3d4e5f6", "status": "queued" }
+
+GET  /v1/jobs/a1b2c3d4e5f6
+  -> { "status": "done", "download_url": "..." }
+```
+
+Learn that once and you can use all of it.
+
+## What Director does for you
+
+- **Sets itself up.** One button installs the programs and downloads the models.
+- **Runs beside what you have.** Already use ComfyUI? Director keeps its own copy and leaves yours alone.
+- **Reaches the internet when you want.** One switch gives your API a public address. Every request still needs your key.
+- **Grows with your hardware.** Add helper PCs on your network and their graphics cards share the work.
+- **Stays on.** Close the window and it keeps running by the clock, so your API keeps answering.
 
 ## What you need
 
 | | |
 |---|---|
 | System | Windows 10 or 11, 64-bit |
-| Graphics card | NVIDIA. More memory on the card means more of Director's tools can run on it. |
-| Disk | About 10 GB for the programs, 52 GB for the first video models, and about 400 GB for every model |
-| Licence | A Director licence key, from the website |
+| Graphics card | NVIDIA. More memory on the card means more of the tools can run on it. |
+| Disk | About 10 GB for the programs, 52 GB for the first video models, about 400 GB for every model |
+| Licence | A Director licence key, from [director.myapps.ai](https://director.myapps.ai) |
 | Claude | Your own Claude account. Director's AI writer uses it for scripts, prompts and lyrics. |
 
-## Getting started
+## Honest notes
 
-1. Buy a licence at https://director.myapps.ai and download the installer.
-2. Run the installer and open Director.
-3. Enter your licence key, pick **Main PC**, and press **Set up everything**.
-4. When the Hub says **Running**, open **Quickstart** and make your first video.
+- Director is a paid, closed-source app. Its source code and models are not in this repository.
+- Speed depends on your graphics card. A bigger card renders faster and can run more of the tools.
+- You pay for the licence and your own electricity. Rendering on your PC has no per-video fee. A few optional tools use paid cloud services, and they are off until you switch them on.
 
-Director keeps running by the clock when you close its window, so your API stays on. Right-click its icon there to quit.
+## Share what you make
 
-## Using the API
+Built something on Director? Open an issue and show it. The best ones get linked here.
 
-Your API address and key are on the **Hub** page, under **Connect your apps**. The full reference, with examples, is inside the app under **API Docs** and **API reference**. The **Your agents** page shows how to connect Claude Code and other agents.
-
-## Help
-
-Questions and answers are at https://director.myapps.ai/faq.html. For anything else, use the contact form on the website.
-
-## What this repository is not
-
-Director is a paid, closed-source app. Its source code and models are not in this repository.
+If this is useful to you, a star helps other people find it.
